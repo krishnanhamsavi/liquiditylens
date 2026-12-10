@@ -107,13 +107,14 @@ with tab_liq:
     f = build_forecast(ledger(), settings, curves=curves())
     t = f.table
     base_t = scenario_runs()[0][key].table
+    levers_on = bool(stretch or accel or skip or cut or capex < 100 or extra)
     with c2:
         k1, k2, k3, k4, k5 = st.columns(5)
         low = t.loc[t.total_liquidity.idxmin()]
         k1.metric(
             "Liquidity, week 13",
             m(t.total_liquidity.iloc[-1]),
-            delta=m(t.total_liquidity.iloc[-1] - base_t.total_liquidity.iloc[-1]) if t is not base_t else None,
+            delta=m(t.total_liquidity.iloc[-1] - base_t.total_liquidity.iloc[-1]) if levers_on else None,
         )
         k2.metric("Lowest liquidity", m(low.total_liquidity), help=f"Week {int(low.week)}")
         k3.metric("Headroom to floor", m(low.total_liquidity - f.inputs.floor))
@@ -331,7 +332,8 @@ with tab_memo:
     if res:
         badge = "Claude draft, all numbers verified" if res.source == "claude" else "Template (fallback)"
         st.markdown(f"**{badge}** (attempts: {res.attempts}; model: {res.model or 'none'})")
-        st.text(res.text)
+        # $ would start LaTeX in Streamlit markdown; two trailing spaces keep the line breaks.
+        st.markdown(res.text.replace("$", "\\$").replace("\n", "  \n"))
         st.caption(f"Unmatched numbers in final text: {check(res.text, facts) or 'none'}")
     with st.expander("Facts passed to Claude"):
         st.json(facts)

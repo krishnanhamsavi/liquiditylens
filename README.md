@@ -77,7 +77,25 @@ Other checks:
 
 ## Screenshots
 
-See `screenshots/` (placeholder; add images of the four app tabs).
+Liquidity by week with the floor, scenario selector and lever sliders:
+
+![Liquidity tab](screenshots/01_liquidity.png)
+
+Scenario summary and levers ranked by liquidity gained at the low point:
+
+![Scenarios and levers](screenshots/02_scenarios_levers.png)
+
+Four weekly rolls against SYNTHETIC actuals, accuracy and variance:
+
+![Rolling and variance](screenshots/03_rolling_variance.png)
+
+Calibration of the SYNTHETIC ledger to reported figures:
+
+![Calibration](screenshots/04_calibration.png)
+
+Lender and CFO update drafted by Claude, every number checked:
+
+![CFO update](screenshots/05_cfo_update.png)
 
 ## Limitations
 

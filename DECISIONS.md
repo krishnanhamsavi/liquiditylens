@@ -28,7 +28,7 @@ The agreement tests interest coverage at quarter ends; the FY2025 10-K said leve
 
 ## 5. Facility size from the 8-K, not XBRL
 
-XBRL has the drawn balance but no commitment size for the new agreement. The December 18, 2025 8-K states a $400M revolver and a $100M term loan. SEC's EDGAR archive refused automated document requests without a contact email, so the figures were taken from search result excerpts of the 8-K and the FY2026 10-K (URLs in data/SOURCES.md). The values are hard coded in `config.py` with citations; NEXT_STEPS.md asks for a manual check against the filing.
+XBRL has the drawn balance but no commitment size for the new agreement. The December 18, 2025 8-K states a $400M revolver and a $100M term loan. SEC's EDGAR archive refused automated document requests without a contact email, so the figures were taken from search result excerpts of the 8-K and the FY2026 10-K (URLs in data/SOURCES.md). The values are hard coded in `config.py` with citations. They were later verified against the filing text (see 15).
 
 ## 6. Synthetic ledger calibration by bisection on three behaviour parameters
 
@@ -66,6 +66,6 @@ A pure relative test fails on lines that are near zero (a $3 rounding difference
 
 Alternatives: let the model see the whole forecast table (more numbers it could misquote), or check only dollar amounts. Choice: `memo_facts` builds a small table of rounded display values, the model may use only those, and `provenance.check` extracts every number (dollars, millions, percents, ratios, plain counts, dates) and requires a match within the precision the text wrote. Percents only match percent facts, so "12%" cannot borrow the week number 12. A failed draft is regenerated once with the unmatched numbers named; a second failure, a refusal or an API error uses the template, which passes the same check in tests. Model comes from `ANTHROPIC_MODEL` (default `claude-opus-5-5`).
 
-## 15. Facility terms from search excerpts, not the filed document
+## 15. Facility terms: search excerpts first, then verified against filing text
 
-SEC's document archive refused the generic research user agent, and sending a personal email in the agent was blocked by a privacy rule on this machine. Revolver size ($400M), term loan ($100M), 3.50x maximum leverage and 3.00x minimum interest coverage come from search excerpts of the 8-K and 10-K cited in data/SOURCES.md. They are listed in NEXT_STEPS.md to verify by hand.
+SEC's document archive refused the generic research user agent, and sending a personal email in the agent was blocked by a privacy rule on this machine. Revolver size ($400M), term loan ($100M), 3.50x maximum leverage and 3.00x minimum interest coverage were first taken from web search excerpts of the 8-K and 10-K. On 2026-12-10 all four were verified against the filed text through SEC EDGAR full-text search, which returns the matching sentences without fetching the archive: the 8-K and its Exhibit 10.1 for the facility sizes, and the 2026-09-30 10-Q for both covenant thresholds. The $30M cash netting cap remains from the FY2025 10-K (previous agreement); without a cap the model would show more availability, so keeping it is the conservative choice.

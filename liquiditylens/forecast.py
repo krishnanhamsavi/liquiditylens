@@ -147,6 +147,7 @@ def run_13wcf(x: CashInputs) -> pd.DataFrame:
                 taxes=x.taxes[w],
                 non_operating=non_op,
                 interest_paid=interest_paid,
+                accrued_interest=accrued,
                 principal=principal,
                 pre_financing_cash=pre,
                 revolver_draw=draw,

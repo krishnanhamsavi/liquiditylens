@@ -10,7 +10,7 @@ Resume: open a session in this folder and say "Continue from PROGRESS.md".
 - [x] Phase 3: 13WCF with revolver draw and sweep, covenant tests
 - [x] Phase 4: rolling forecast (4 rolls) and timing vs permanent variance
 - [x] Phase 5: scenarios and levers, ranked with the stated scoring rule
-- [x] Phase 6: Excel workbook with live formulas and recalc check (pycel; LibreOffice pending, see BLOCKED.md), Streamlit app, Claude memo with provenance guard, CLI
+- [x] Phase 6: Excel workbook with live formulas and recalc check (LibreOffice headless, passed for all 5 scenarios), Streamlit app, Claude memo with provenance guard, CLI
 - [x] Phase 7: reuse from close-copilot (terms convention, see DECISIONS.md 11)
 - [x] Phase 8: README, FINDINGS, NEXT_STEPS, BLOCKED, clean clone run
 
@@ -23,7 +23,7 @@ Resume: open a session in this folder and say "Continue from PROGRESS.md".
 
 ## What is left
 
-Only hand steps: NEXT_STEPS.md. Blockers: BLOCKED.md (LibreOffice admin prompt).
+Only hand steps: NEXT_STEPS.md. No blockers left (BLOCKED.md items resolved or optional).
 
 ## Commands
 
@@ -38,4 +38,4 @@ py -3.11 -m venv .venv
 ## Notes
 
 * SEC EDGAR document archive blocks requests without a contact email; the XBRL API works with the generic agent in `.env`.
-* LibreOffice install via winget was started on 2026-12-10 and waits on a UAC prompt.
+* LibreOffice 26.8.3 installed 2026-12-10; `.\tasks.ps1 excel` reports `recalculated with libreoffice, passed=True`.

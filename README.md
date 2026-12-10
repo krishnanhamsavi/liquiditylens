@@ -71,7 +71,7 @@ Other checks:
 
 * Calibration: FY2026 revenue, COGS, SG&A, capex, taxes and interest match reported to 0.0001%; DSO, DIO and DPO to within 0.02% (test tolerance 2%).
 * Rolling forecast: week one receipts error +4.1%, +1.7%, -1.5%, -5.0% over four rolls; four week receipts forecast $298.7M against $296.9M actual. The planted late customer surfaces in roll 4 as the largest open slip ($2.0M).
-* Excel: every forecast cell is a formula; a scenario switch on the Inputs sheet drives the 13WCF sheet. Recalculated values match Python for all five scenarios (largest gap about 1e-14, tolerance 0.1%), evaluated with pycel because LibreOffice was not installed in time (see BLOCKED.md).
+* Excel: every forecast cell is a formula; a scenario switch on the Inputs sheet drives the 13WCF sheet. Recalculated values match Python for all five scenarios (largest gap about 1e-14, tolerance 0.1%), recalculated headlessly with LibreOffice 26.8. pycel is the fallback when LibreOffice is not installed.
 * Memo: Claude (`claude-opus-5-5`) draft passed the number check on the first attempt; see `outputs/lender_cfo_update.md`.
 * 66 tests pass; ruff clean. A fresh clone with no API key reproduces the committed scenario, lever, rolling and calibration outputs byte for byte and falls back to the template memo.
 
@@ -86,5 +86,4 @@ See `screenshots/` (placeholder; add images of the four app tabs).
 * **Simplified covenants.** Leverage is debt less cash up to $30M over trailing EBITDA (operating income plus D&A), tested weekly rather than quarterly. Real credit agreements define EBITDA with add backs, The revolver, term loan and both covenant thresholds are verified against the 8-K and the 2026-09-30 10-Q; the $30M cash netting cap comes from the previous agreement and is not confirmed for the current one (see data/SOURCES.md). The $70.0M floor is a management choice, not a lender test.
 * **No intercompany, FX or foreign entities.** ScanSource operates outside the US; all cash is treated as one US dollar pool available to the revolver.
 * **Lever costs are assumptions.** The 0.25% collection incentive, the stockout share for purchase cuts and the $250,000 per risk point are stated in `config.py` and the lever table, and they drive the ranking.
-* **Formula check engine.** The committed recalc check used pycel, not LibreOffice.
 * **Bad debt and payment behaviour** are fitted to one year of reported bad debt expense and a single delay scale; there is no credit model per customer.

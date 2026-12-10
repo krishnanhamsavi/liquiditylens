@@ -2,7 +2,11 @@
 
 These need a person. Everything else ran.
 
-## 1. LibreOffice install waits on a Windows administrator prompt
+## 1. LibreOffice install (resolved 2026-12-10)
+
+Resolved: installed by hand; the formula check now runs on LibreOffice and passes. Original note below.
+
+### Original note
 
 `winget install --id TheDocumentFoundation.LibreOffice` downloaded and verified the installer, then stopped at "Starting package install" because Windows showed a User Account Control prompt. Only you can approve it.
 

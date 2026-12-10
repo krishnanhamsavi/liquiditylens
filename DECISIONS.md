@@ -56,7 +56,7 @@ score = trough liquidity gained / (direct cost in the horizon + risk points x $2
 
 ## 12. Formula check engine: LibreOffice first, pycel as a fallback
 
-The prompt asks for a headless LibreOffice recalculation. LibreOffice was installed with winget during the run, but the installer waits on a Windows administrator prompt that only the owner can approve, so it was not available overnight. Alternatives: skip the check, or compare against values openpyxl cached (openpyxl writes no cached values, so that proves nothing). Choice: `recalc_check` uses LibreOffice when `soffice` is found and otherwise evaluates the saved formulas with pycel, an independent Python formula engine. Both read the formulas in the file, not the Python numbers. The committed result uses pycel; NEXT_STEPS.md has the one command to rerun it with LibreOffice.
+The prompt asks for a headless LibreOffice recalculation. LibreOffice was installed with winget during the run, but the installer waits on a Windows administrator prompt that only the owner can approve, so it was not available overnight. Alternatives: skip the check, or compare against values openpyxl cached (openpyxl writes no cached values, so that proves nothing). Choice: `recalc_check` uses LibreOffice when `soffice` is found and otherwise evaluates the saved formulas with pycel, an independent Python formula engine. Both read the formulas in the file, not the Python numbers. The first committed result used pycel; after LibreOffice was installed the committed result is from LibreOffice, with the same outcome (largest gap about 1e-14).
 
 ## 13. Recalc tolerance: 0.1% relative, with a $1M scale floor
 

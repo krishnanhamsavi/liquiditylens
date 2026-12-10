@@ -1,0 +1,32 @@
+{
+  "engine": "pycel",
+  "scenarios": {
+    "base": {
+      "max_rel_gap": 8.227809474269825e-16,
+      "line": "revolver_repay",
+      "passed": true
+    },
+    "revenue_down_15": {
+      "max_rel_gap": 1.4901161193847656e-14,
+      "line": "net_operating_cf",
+      "passed": true
+    },
+    "top3_pay_15_days_late": {
+      "max_rel_gap": 7.161021667276943e-16,
+      "line": "revolver_repay",
+      "passed": true
+    },
+    "supplier_terms_minus_10": {
+      "max_rel_gap": 2.2853080854221107e-16,
+      "line": "ttm_interest",
+      "passed": true
+    },
+    "combined_downside": {
+      "max_rel_gap": 2.0739826095524304e-15,
+      "line": "net_operating_cf",
+      "passed": true
+    }
+  },
+  "passed": true,
+  "rel_tol": 0.001
+}

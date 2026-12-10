@@ -1,0 +1,26 @@
+[
+  [
+    "sales invoiced (memo): $1.1M above forecast (+1.4%), permanent, reaches receipts when those invoices fall due",
+    "receipts open ar: $3.3M favourable, mostly timing (timing $3.3M, permanent $0.0M); largest slip C0074 at $0.6M still open",
+    "ap merchandise: $3.2M favourable, mostly timing (timing $3.2M, permanent $0.0M)",
+    "other opex: $0.1M favourable, mostly permanent (timing $0.0M, permanent $0.1M)"
+  ],
+  [
+    "sales invoiced (memo): $7.7M below forecast (-10.2%), permanent, reaches receipts when those invoices fall due",
+    "receipts open ar: $1.3M favourable, mostly timing (timing $1.3M, permanent $0.0M); largest slip C0006 at $0.6M still open",
+    "ap merchandise: $0.8M unfavourable, mostly timing (timing $0.8M, permanent $0.0M)",
+    "other opex: $0.4M unfavourable, mostly permanent (timing $0.0M, permanent $0.4M)"
+  ],
+  [
+    "sales invoiced (memo): $2.4M below forecast (-3.3%), permanent, reaches receipts when those invoices fall due",
+    "ap merchandise: $14.0M favourable, mostly timing (timing $14.0M, permanent $0.0M)",
+    "receipts open ar: $1.1M unfavourable, mostly timing (timing $1.1M, permanent $0.0M); largest slip C0001 at $0.8M still open",
+    "other opex: $0.3M unfavourable, mostly permanent (timing $0.0M, permanent $0.3M)"
+  ],
+  [
+    "sales invoiced (memo): $4.8M above forecast (+6.8%), permanent, reaches receipts when those invoices fall due",
+    "receipts open ar: $3.6M unfavourable, mostly timing (timing $3.6M, permanent $0.0M); largest slip C0002 at $2.0M still open",
+    "ap merchandise: $2.1M unfavourable, mostly timing (timing $2.1M, permanent $0.0M)",
+    "other opex: $0.9M unfavourable, mostly permanent (timing $0.0M, permanent $0.9M)"
+  ]
+]

@@ -258,9 +258,7 @@ def _other(rng, quarters: pd.DataFrame, facts: dict, a: Assumptions, start, end)
         if q.source == "reported":
             month_ends = pd.date_range(qs, qe, freq="ME")
             rows += [dict(date=d, category="interest_history", amount=q.interest_expense / 3) for d in month_ends]
-        rows.append(
-            dict(date=qe, category="principal", amount=facts["balances"][FY_END.isoformat()]["debt_current"] / 4)
-        )
+        rows.append(dict(date=qe, category="principal", amount=facts["balances"][FY_END.isoformat()]["debt_current"] / 4))
     for y in range(pd.Timestamp(start).year, pd.Timestamp(end).year + 1):
         for m, d in ((4, 15), (6, 15), (9, 15), (12, 15)):
             rows.append(dict(date=pd.Timestamp(y, m, d), category="taxes", amount=fy["taxes_paid"] / 4))
@@ -274,9 +272,7 @@ def generate(a: Assumptions = ASSUME, facts: dict | None = None) -> Ledger:
     rng = np.random.default_rng(a.seed)
     start, end = pd.Timestamp(a.warmup_start), pd.Timestamp(a.truth_end)
     quarters = quarter_drivers(a.truth_end, sales_surprise=a.truth_sales_surprise, facts=facts)
-    quarters = quarters[(pd.to_datetime(quarters.end) >= start) & (pd.to_datetime(quarters.start) <= end)].reset_index(
-        drop=True
-    )
+    quarters = quarters[(pd.to_datetime(quarters.end) >= start) & (pd.to_datetime(quarters.start) <= end)].reset_index(drop=True)
     customers = _customers(rng, a)
     vendors = _vendors(rng, a)
     fy = facts["fy2026"]
@@ -302,9 +298,7 @@ def generate(a: Assumptions = ASSUME, facts: dict | None = None) -> Ledger:
 
     # SYNTHETIC truth event: one top customer pays invoices due in October 2026 late.
     late_id = customers.customer_id[customers["rank"] == a.truth_late_customer_rank].iloc[0]
-    late = (
-        (inv.customer_id == late_id) & (inv.due_date.dt.year == 2026) & (inv.due_date.dt.month == 10) & ~inv.written_off
-    )
+    late = (inv.customer_id == late_id) & (inv.due_date.dt.year == 2026) & (inv.due_date.dt.month == 10) & ~inv.written_off
     inv.loc[late, "pay_date"] = inv.loc[late, "pay_date"] + pd.Timedelta(days=a.truth_late_days)
     inv["truth_late_event"] = late
 
@@ -376,8 +370,7 @@ def calibration_report(ledger: Ledger, facts: dict | None = None) -> dict:
     reported = {k: fy[k] for k in ("revenue", "cogs", "sga", "capex", "taxes_paid", "interest_expense")}
     reported.update(facts["ratios_fy2026"])
     rows = {
-        k: {"synthetic": float(synth[k]), "reported": float(reported[k]), "gap_pct": float(synth[k] / reported[k] - 1)}
-        for k in synth
+        k: {"synthetic": float(synth[k]), "reported": float(reported[k]), "gap_pct": float(synth[k] / reported[k] - 1)} for k in synth
     }
     q1 = pd.Timestamp("2026-09-30")
     bal = facts["balances"]["2026-09-30"]
@@ -389,8 +382,6 @@ def calibration_report(ledger: Ledger, facts: dict | None = None) -> dict:
     }
     return {
         "fy2026": rows,
-        "opening_2026_09_30": {
-            k: {"synthetic": a, "reported": b, "gap_pct": a / b - 1} for k, (a, b) in opening.items()
-        },
+        "opening_2026_09_30": {k: {"synthetic": a, "reported": b, "gap_pct": a / b - 1} for k, (a, b) in opening.items()},
         "params": ledger.params,
     }

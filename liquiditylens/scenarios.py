@@ -139,9 +139,7 @@ def run_scenarios(ledger: Ledger, weeks: int = 13) -> tuple[dict[str, Forecast],
     curves = estimate_curves(ledger.invoices[ledger.invoices.invoice_date <= ts(AS_OF)], ledger.customers, AS_OF)
     out = {k: build_forecast(ledger, s, weeks=weeks, curves=curves) for k, s in scenarios(ledger).items()}
     summary = pd.DataFrame([summarize(f) for f in out.values()])
-    long = {
-        k: build_forecast(ledger, s, weeks=ASSUME.runway_weeks, curves=curves) for k, s in scenarios(ledger).items()
-    }
+    long = {k: build_forecast(ledger, s, weeks=ASSUME.runway_weeks, curves=curves) for k, s in scenarios(ledger).items()}
     summary["runway_weeks_26"] = [runway_weeks(long[k].table) for k in out]
     summary["label"] = summary.scenario.map(SCENARIO_LABELS)
     return out, summary

@@ -1,0 +1,73 @@
+{
+  "company": "ScanSource, Inc. (weekly ledger SYNTHETIC, calibrated to reported figures)",
+  "as_of": "2026-09-30",
+  "horizon_weeks": 13,
+  "scenario": "Base",
+  "opening_cash_m": 45.9,
+  "opening_revolver_drawn_m": 231.9,
+  "opening_liquidity_m": 126.0,
+  "revolver_commitment_m": 400.0,
+  "liquidity_floor_m": 70.0,
+  "max_leverage_covenant": 3.5,
+  "min_interest_coverage_covenant": 3.0,
+  "week13_liquidity_m": 181.4,
+  "week13_cash_m": 30.0,
+  "week13_revolver_drawn_m": 155.5,
+  "lowest_liquidity_m": 137.7,
+  "lowest_liquidity_week": 4,
+  "lowest_liquidity_week_end": "2026-10-28",
+  "headroom_to_floor_at_low_m": 67.7,
+  "peak_leverage": 2.51,
+  "lowest_interest_coverage": 11.7,
+  "first_breach_week": "none",
+  "net_operating_cash_flow_13w_m": 72.1,
+  "downside": {
+    "scenario": "Combined downside",
+    "definition": "revenue down 15%, top 3 customers pay 15 days late, suppliers tighten terms by 10 days",
+    "lowest_liquidity_m": 67.7,
+    "lowest_liquidity_week": 12,
+    "headroom_to_floor_at_low_m": -2.3,
+    "peak_leverage": 3.09,
+    "first_breach_week": 12,
+    "first_breach_test": "liquidity floor",
+    "runway_weeks_before_breach": 11
+  },
+  "levers_ranked_under_downside": [
+    {
+      "rank": 1,
+      "lever": "Stretch payables by 10 days",
+      "liquidity_gain_at_low_m": 80.6,
+      "extra_runway_weeks": 5,
+      "direct_cost_m": 0.0,
+      "viable": true,
+      "note": ""
+    },
+    {
+      "rank": 2,
+      "lever": "Accelerate collections by 5 days",
+      "liquidity_gain_at_low_m": 54.3,
+      "extra_runway_weeks": 4,
+      "direct_cost_m": 2.4,
+      "viable": true,
+      "note": ""
+    },
+    {
+      "rank": 3,
+      "lever": "Skip 2/10 net 30 early pay discounts",
+      "liquidity_gain_at_low_m": 43.3,
+      "extra_runway_weeks": 4,
+      "direct_cost_m": 2.9,
+      "viable": true,
+      "note": ""
+    },
+    {
+      "rank": 4,
+      "lever": "Defer all capex in the horizon",
+      "liquidity_gain_at_low_m": 1.8,
+      "extra_runway_weeks": 0,
+      "direct_cost_m": 0.0,
+      "viable": true,
+      "note": ""
+    }
+  ]
+}

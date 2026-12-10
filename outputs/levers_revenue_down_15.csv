@@ -1,0 +1,7 @@
+rank,lever,label,trough_gain,week13_gain,runway_weeks,extra_runway_weeks,direct_cost,risk_points,max_leverage,viable,note,score,cost_rule
+1,stretch_payables_10,Stretch payables by 10 days,78170854.24126607,76587169.42234671,20,5,0.0,3,2.011039582748968,True,,104.22780565502143,No cash cost; vendors may tighten credit or hold shipments (risk 3).
+2,accelerate_collections_5,Accelerate collections by 5 days,47588188.984137,47064567.36935982,17,2,2448189.5270564356,2,2.2385701583082205,True,,16.141495839194075,Early payment incentive of 0.25% on forecast receipts (ASSUMED).
+3,skip_early_pay_discounts,Skip 2/10 net 30 early pay discounts,44627363.739515364,60272380.154544234,19,4,2934298.3960778485,1,2.455360448536494,True,,14.014818395940408,Discounts forgone on bills paid in the horizon.
+4,defer_capex,Defer all capex in the horizon,1846356.0227141976,1846356.0227141976,15,0,0.0,1,2.737764422192128,True,,7.385424090856791,No cash cost in the horizon; project delay (risk 1).
+5,cut_purchases_10,Cut inventory purchases 10% after committed weeks,6987277.238733411,8082213.478179276,15,0,1672225.9332484272,3,2.681660015875918,True,,2.884651321259215,"Gross profit on 25% of the cut, assumed lost to stockouts (ASSUMED)."
+6,draw_revolver_50,Draw $50M extra on the revolver,-355038.99454307556,-355038.99454307556,15,0,533502.7711001672,1,3.3074538131120295,True,,-0.45314325314324316,Extra interest paid on the draw.

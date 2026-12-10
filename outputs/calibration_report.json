@@ -1,0 +1,82 @@
+{
+  "fy2026": {
+    "revenue": {
+      "synthetic": 3226062000.0,
+      "reported": 3226062000.0,
+      "gap_pct": 0.0
+    },
+    "cogs": {
+      "synthetic": 2788707000.0,
+      "reported": 2788707000.0,
+      "gap_pct": 0.0
+    },
+    "sga": {
+      "synthetic": 313175999.99999994,
+      "reported": 313176000.0,
+      "gap_pct": -2.220446049250313e-16
+    },
+    "capex": {
+      "synthetic": 9286000.0,
+      "reported": 9286000.0,
+      "gap_pct": 0.0
+    },
+    "taxes_paid": {
+      "synthetic": 28904000.0,
+      "reported": 28904000.0,
+      "gap_pct": 0.0
+    },
+    "interest_expense": {
+      "synthetic": 6593000.000000002,
+      "reported": 6593000.0,
+      "gap_pct": 2.220446049250313e-16
+    },
+    "dso": {
+      "synthetic": 87.09037459643324,
+      "reported": 87.09031320538787,
+      "gap_pct": 7.049124421953934e-07
+    },
+    "dio": {
+      "synthetic": 68.36892667703549,
+      "reported": 68.36779554108769,
+      "gap_pct": 1.6544865003353948e-05
+    },
+    "dpo": {
+      "synthetic": 98.60349837873521,
+      "reported": 98.59242114714813,
+      "gap_pct": 0.0001123537839744504
+    },
+    "ccc": {
+      "synthetic": 56.855802894733515,
+      "reported": 56.865687599327416,
+      "gap_pct": -0.00017382546507738184
+    }
+  },
+  "opening_2026_09_30": {
+    "ar": {
+      "synthetic": 796137752.8762922,
+      "reported": 815297000.0,
+      "gap_pct": -0.023499714979581365
+    },
+    "inventory": {
+      "synthetic": 515103281.3757461,
+      "reported": 547834000.0,
+      "gap_pct": -0.059745686876415016
+    },
+    "ap": {
+      "synthetic": 769703956.0652292,
+      "reported": 774677000.0,
+      "gap_pct": -0.006419506368164796
+    }
+  },
+  "params": {
+    "seed": 20261001,
+    "ar_delay_scale": 2.419921875,
+    "dio_target_days": 56.9189453125,
+    "ap_shift_days": 20.064139521084762,
+    "writeoff_rate": 0.0018462137429472837,
+    "late_customer_id": "C0002",
+    "truth_sales_surprise": -0.03,
+    "warmup_start": "2025-03-01",
+    "truth_end": "2027-06-30"
+  }
+}

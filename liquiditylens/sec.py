@@ -146,9 +146,7 @@ class WorkingCapitalRatios:
         return self.dso + self.dio - self.dpo
 
 
-def wc_ratios(
-    ar: float, inventory: float, ap: float, revenue: float, cogs: float, days: float = 365.0
-) -> WorkingCapitalRatios:
+def wc_ratios(ar: float, inventory: float, ap: float, revenue: float, cogs: float, days: float = 365.0) -> WorkingCapitalRatios:
     """End of period ratios: DSO = AR / revenue x days, DIO and DPO on COGS."""
     if revenue <= 0 or cogs <= 0:
         raise ValueError("revenue and cogs must be positive")
@@ -180,9 +178,7 @@ def build_facts(refresh: bool = False) -> dict:
     for name in ("revenue", "cogs", "sga", "operating_income", "da", "interest_expense", "capex"):
         q = quarterly_series(facts, FLOW_TAGS[name])
         q = q[q.end >= dt.date(2022, 6, 30)]
-        out["quarters"][name] = [
-            {"start": r.start.isoformat(), "end": r.end.isoformat(), "value": r.value} for r in q.itertuples()
-        ]
+        out["quarters"][name] = [{"start": r.start.isoformat(), "end": r.end.isoformat(), "value": r.value} for r in q.itertuples()]
     b = out["balances"][FY_END.isoformat()]
     r = wc_ratios(b["ar"], b["inventory"], b["ap"], out["fy2026"]["revenue"], out["fy2026"]["cogs"])
     out["ratios_fy2026"] = {"dso": r.dso, "dio": r.dio, "dpo": r.dpo, "ccc": r.ccc}

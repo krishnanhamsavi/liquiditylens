@@ -87,9 +87,7 @@ def km_pmf(exit_lag: np.ndarray, paid: np.ndarray, weight: np.ndarray, max_lag: 
     return prev * hazard
 
 
-def estimate_curves(
-    invoices: pd.DataFrame, customers: pd.DataFrame, as_of, lookback_days: int = 365, min_paid: int = 40
-) -> Curves:
+def estimate_curves(invoices: pd.DataFrame, customers: pd.DataFrame, as_of, lookback_days: int = 365, min_paid: int = 40) -> Curves:
     t = ts(as_of)
     h = invoices[(invoices.invoice_date <= t) & (invoices.invoice_date > t - pd.Timedelta(days=lookback_days))]
     paid = (h.pay_date <= t).values
@@ -152,16 +150,12 @@ def open_ar_daily(
         early = np.zeros(len(age))
         for j in range(1, accelerate_days + 1):
             lj = age + j
-            early += np.where(
-                (lj <= MAX_LAG) & (s_age > 1e-9), curves.pmf[k, np.minimum(lj, MAX_LAG)] / np.maximum(s_age, 1e-9), 0
-            )
+            early += np.where((lj <= MAX_LAG) & (s_age > 1e-9), curves.pmf[k, np.minimum(lj, MAX_LAG)] / np.maximum(s_age, 1e-9), 0)
         cond[:, 0] += early
     return cond * open_inv.amount.values[:, None]
 
 
-def forecast_sales_daily(
-    as_of, horizon_days: int, actual_invoices: pd.DataFrame | None = None, sales_factor: float = 1.0
-) -> pd.Series:
+def forecast_sales_daily(as_of, horizon_days: int, actual_invoices: pd.DataFrame | None = None, sales_factor: float = 1.0) -> pd.Series:
     """Daily sales for day 1..H from the seasonal quarterly projection.
 
     When the cutoff falls inside a projected quarter, the remaining days are rescaled by the
@@ -180,9 +174,7 @@ def forecast_sales_daily(
         if row.source == "projected" and actual_invoices is not None and qs <= t < qe:
             qtd_days = bd[bd <= t]
             if len(qtd_days) >= 5:
-                actual = actual_invoices.amount[
-                    (actual_invoices.invoice_date >= qs) & (actual_invoices.invoice_date <= t)
-                ].sum()
+                actual = actual_invoices.amount[(actual_invoices.invoice_date >= qs) & (actual_invoices.invoice_date <= t)].sum()
                 run_rate = actual / (per_day * len(qtd_days))
         mask = (days >= qs) & (days <= qe) & (days.day_of_week < 5)
         out[mask] = per_day * (run_rate if row.source == "projected" else 1.0)
@@ -275,9 +267,7 @@ def forecast_receipts(
     mix = sales_mix(known, t)
     daily_new, key_rows = new_sales_daily(sales, mix, curves, shift_days, accelerate_days)
     weighted_never = float((key_rows.share * key_rows.p_never).sum() / key_rows.share.sum()) if len(key_rows) else 0.0
-    per_invoice = pd.DataFrame(
-        to_weeks(daily_open, weeks), index=o.invoice_id.values, columns=[f"w{i}" for i in range(1, weeks + 1)]
-    )
+    per_invoice = pd.DataFrame(to_weeks(daily_open, weeks), index=o.invoice_id.values, columns=[f"w{i}" for i in range(1, weeks + 1)])
     per_invoice.insert(0, "customer_id", o.customer_id.values)
     sales_w = to_weeks(sales.values, weeks)
     return ReceiptsForecast(

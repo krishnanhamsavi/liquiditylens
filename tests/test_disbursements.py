@@ -29,9 +29,7 @@ def test_discount_bill_paid_on_day_ten_at_98_percent():
 
 
 def test_skipping_discount_pays_full_on_net_terms():
-    off, cash = _bill_payment_days(
-        bills(), pd.Series({"V1": 0.0, "V2": 0.0}), 0.0, T, PaymentPolicy(take_discounts=False), new=False
-    )
+    off, cash = _bill_payment_days(bills(), pd.Series({"V1": 0.0, "V2": 0.0}), 0.0, T, PaymentPolicy(take_discounts=False), new=False)
     assert off[0] == 25 and cash[0] == pytest.approx(1000.0)
 
 

@@ -121,9 +121,7 @@ def forecast_disbursements(
     open_daily = np.zeros((len(open_b), h))
     inside = off <= h
     open_daily[np.where(inside)[0], off[inside] - 1] = cash[inside]
-    per_bill = pd.DataFrame(
-        to_weeks(open_daily, weeks), index=open_b.bill_id.values, columns=[f"w{i}" for i in range(1, weeks + 1)]
-    )
+    per_bill = pd.DataFrame(to_weeks(open_daily, weeks), index=open_b.bill_id.values, columns=[f"w{i}" for i in range(1, weeks + 1)])
     per_bill.insert(0, "vendor_id", open_b.vendor_id.values)
 
     # Purchases keep inventory days of forward COGS cover at today's level.

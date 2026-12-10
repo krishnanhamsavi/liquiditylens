@@ -170,9 +170,7 @@ def run_rolling(ledger: Ledger, n_rolls: int = 4, facts: dict | None = None) -> 
         f = build_forecast(ledger, Settings(), as_of=t, weeks=13, opening=state, floor=floor, facts=facts)
         rolls.append(f)
         paths.append(
-            pd.DataFrame(
-                {"roll": r + 1, "cutoff": t.date(), "week_end": f.table.week_end, "liquidity": f.table.total_liquidity}
-            )
+            pd.DataFrame({"roll": r + 1, "cutoff": t.date(), "week_end": f.table.week_end, "liquidity": f.table.total_liquidity})
         )
         a = actual_week(ledger, t, state, floor)
         a["roll"] = r + 1

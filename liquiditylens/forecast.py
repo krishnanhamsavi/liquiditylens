@@ -292,9 +292,7 @@ def base_floor(ledger: Ledger) -> float:
     Fixed for every scenario, lever and roll so results are comparable."""
     key = id(ledger)
     if key not in _FLOOR_CACHE:
-        d = forecast_disbursements(
-            ledger.bills, ledger.vendors, ledger.inventory, ledger.invoices, ledger.other, AS_OF, 13
-        )
+        d = forecast_disbursements(ledger.bills, ledger.vendors, ledger.inventory, ledger.invoices, ledger.other, AS_OF, 13)
         _FLOOR_CACHE[key] = liquidity_floor(d.operating)
     return _FLOOR_CACHE[key]
 
@@ -320,9 +318,7 @@ class Forecast:
 
 def opening_state(facts: dict) -> dict:
     b = facts["balances"][AS_OF.isoformat()]
-    return dict(
-        cash=b["cash"], revolver=b["revolver_drawn"], term=b["debt_current"] + b["debt_noncurrent"], accrued=0.0
-    )
+    return dict(cash=b["cash"], revolver=b["revolver_drawn"], term=b["debt_current"] + b["debt_noncurrent"], accrued=0.0)
 
 
 def build_forecast(

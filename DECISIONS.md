@@ -53,3 +53,19 @@ score = trough liquidity gained / (direct cost in the horizon + risk points x $2
 ## 11. Reuse from close-copilot (Phase 7)
 
 `../close-copilot` exists on this machine. Its matching engine reconciles bank, sub-ledger and GL lines, which this project does not need. Reused: the vendor terms string convention ("NET30", "2/10 NET30") and the discount window rule (eligible when paid within the discount days of the bill date) from `close_copilot/generate/ap.py`, ported into `liquiditylens/terms.py` with tests. Not imported as a dependency, so this repo runs on its own.
+
+## 12. Formula check engine: LibreOffice first, pycel as a fallback
+
+The prompt asks for a headless LibreOffice recalculation. LibreOffice was installed with winget during the run, but the installer waits on a Windows administrator prompt that only the owner can approve, so it was not available overnight. Alternatives: skip the check, or compare against values openpyxl cached (openpyxl writes no cached values, so that proves nothing). Choice: `recalc_check` uses LibreOffice when `soffice` is found and otherwise evaluates the saved formulas with pycel, an independent Python formula engine. Both read the formulas in the file, not the Python numbers. The committed result uses pycel; NEXT_STEPS.md has the one command to rerun it with LibreOffice.
+
+## 13. Recalc tolerance: 0.1% relative, with a $1M scale floor
+
+A pure relative test fails on lines that are near zero (a $3 rounding difference on a $1,000 revolver repayment is 0.3%). Each gap is divided by max(|Python value|, $1M) for money lines and by the value itself for ratios. Observed gaps are about 1e-14, so the tolerance is not what makes the check pass.
+
+## 14. Memo guard: facts table in, every number checked, one retry, then a template
+
+Alternatives: let the model see the whole forecast table (more numbers it could misquote), or check only dollar amounts. Choice: `memo_facts` builds a small table of rounded display values, the model may use only those, and `provenance.check` extracts every number (dollars, millions, percents, ratios, plain counts, dates) and requires a match within the precision the text wrote. Percents only match percent facts, so "12%" cannot borrow the week number 12. A failed draft is regenerated once with the unmatched numbers named; a second failure, a refusal or an API error uses the template, which passes the same check in tests. Model comes from `ANTHROPIC_MODEL` (default `claude-opus-5-5`).
+
+## 15. Facility terms from search excerpts, not the filed document
+
+SEC's document archive refused the generic research user agent, and sending a personal email in the agent was blocked by a privacy rule on this machine. Revolver size ($400M), term loan ($100M), 3.50x maximum leverage and 3.00x minimum interest coverage come from search excerpts of the 8-K and 10-K cited in data/SOURCES.md. They are listed in NEXT_STEPS.md to verify by hand.

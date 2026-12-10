@@ -1,0 +1,8 @@
+# Next steps (by hand)
+
+1. **Approve the LibreOffice install and rerun the formula check.** Approve the Windows administrator prompt (or run `winget install --id TheDocumentFoundation.LibreOffice -e --source winget` in an admin PowerShell), then `.\tasks.ps1 excel`. Expect `recalculated with libreoffice, passed=True`. Commit `outputs/excel_recalc_check.json` and change the "Excel" line in README.md to say LibreOffice.
+2. **Verify the facility terms against the filings.** Open the 8-K and FY2026 10-K listed in `data/SOURCES.md` and confirm: $400M revolver commitment, $100M term loan, 3.50x maximum leverage, 3.00x minimum interest coverage, and the cash netting cap. If any differ, edit `FACILITY` in `liquiditylens/config.py` and run `.\tasks.ps1 all`, then update README.md and FINDINGS.md tables from `outputs/`.
+3. **Open the Excel workbook once in Excel** (`outputs/LiquidityLens_13WCF.xlsx`), change the scenario number on the Inputs sheet (cell B4, 1 to 5) and check that the 13WCF sheet and the red breach formatting update.
+4. **Take screenshots** of the four app tabs (`.\tasks.ps1 app`) into `screenshots/` and link them in README.md.
+5. **Optional:** set `SEC_USER_AGENT="Your Name your@email"` in `.env` if you want to refresh SEC data or fetch filing documents.
+6. **Publish.** Create a GitHub repo, `git remote add origin <url>`, `git push -u origin main`. Suggested About text: "13 week cash flow forecast for a US distributor: calibrated SYNTHETIC ledger, revolver and covenant logic, scenarios and ranked levers, live formula Excel, Streamlit app, Claude memo with a number check." Topics: `cash-flow-forecast`, `treasury`, `fpa`, `streamlit`, `openpyxl`, `anthropic`, `python`.

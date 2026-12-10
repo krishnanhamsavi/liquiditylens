@@ -8,11 +8,22 @@ Resume: open a session in this folder and say "Continue from PROGRESS.md".
 - [x] Phase 1: SYNTHETIC ledger calibrated within 2% (actual gaps under 0.02%), receipts engine
 - [x] Phase 2: disbursements engine
 - [x] Phase 3: 13WCF with revolver draw and sweep, covenant tests
-- [ ] Phase 4: rolling forecast and variance
-- [ ] Phase 5: scenarios and levers (engine written in `scenarios.py`, tests and outputs pending)
-- [ ] Phase 6: Excel workbook with live formulas and LibreOffice check, Streamlit app, Claude memo
+- [x] Phase 4: rolling forecast (4 rolls) and timing vs permanent variance
+- [x] Phase 5: scenarios and levers, ranked with the stated scoring rule
+- [x] Phase 6: Excel workbook with live formulas and recalc check (pycel; LibreOffice pending, see BLOCKED.md), Streamlit app, Claude memo with provenance guard, CLI
 - [x] Phase 7: reuse from close-copilot (terms convention, see DECISIONS.md 11)
-- [ ] Phase 8: README, FINDINGS, clean clone run
+- [x] Phase 8: README, FINDINGS, NEXT_STEPS, BLOCKED, clean clone run
+
+## Final state (2026-12-10)
+
+* 66 tests pass, ruff clean.
+* Base: lowest liquidity $137.7M in week 4, $181.4M at week 13, no breach.
+* Combined downside: $67.7M in week 12, breaches the $70.0M floor; stretch payables 10 days ranks first (+$80.6M, +5 weeks).
+* Clean clone: `git clone`, setup, `python -m liquiditylens all` and pytest reproduce the committed outputs (see below).
+
+## What is left
+
+Only hand steps: NEXT_STEPS.md. Blockers: BLOCKED.md (LibreOffice admin prompt).
 
 ## Commands
 
@@ -20,9 +31,11 @@ Resume: open a session in this folder and say "Continue from PROGRESS.md".
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m liquiditylens all
+.venv\Scripts\python -m streamlit run app.py
 ```
 
 ## Notes
 
 * SEC EDGAR document archive blocks requests without a contact email; the XBRL API works with the generic agent in `.env`.
-* LibreOffice install via winget was started in the background on 2026-12-10.
+* LibreOffice install via winget was started on 2026-12-10 and waits on a UAC prompt.

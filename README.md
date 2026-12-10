@@ -73,7 +73,7 @@ Other checks:
 * Rolling forecast: week one receipts error +4.1%, +1.7%, -1.5%, -5.0% over four rolls; four week receipts forecast $298.7M against $296.9M actual. The planted late customer surfaces in roll 4 as the largest open slip ($2.0M).
 * Excel: every forecast cell is a formula; a scenario switch on the Inputs sheet drives the 13WCF sheet. Recalculated values match Python for all five scenarios (largest gap about 1e-14, tolerance 0.1%), evaluated with pycel because LibreOffice was not installed in time (see BLOCKED.md).
 * Memo: Claude (`claude-opus-5-5`) draft passed the number check on the first attempt; see `outputs/lender_cfo_update.md`.
-* 66 tests pass; ruff clean.
+* 66 tests pass; ruff clean. A fresh clone with no API key reproduces the committed scenario, lever, rolling and calibration outputs byte for byte and falls back to the template memo.
 
 ## Screenshots
 

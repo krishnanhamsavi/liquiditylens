@@ -19,7 +19,7 @@ Resume: open a session in this folder and say "Continue from PROGRESS.md".
 * 66 tests pass, ruff clean.
 * Base: lowest liquidity $137.7M in week 4, $181.4M at week 13, no breach.
 * Combined downside: $67.7M in week 12, breaches the $70.0M floor; stretch payables 10 days ranks first (+$80.6M, +5 weeks).
-* Clean clone: `git clone`, setup, `python -m liquiditylens all` and pytest reproduce the committed outputs (see below).
+* Clean clone check (2026-12-10): fresh `git clone`, new .venv from requirements.txt, `python -m liquiditylens all` with no API key, 66 tests pass, ruff clean. scenario_summary.csv, levers_combined_downside.csv, rolling_accuracy.csv, 13wcf_base.csv and calibration_report.json are byte identical to the committed files. The memo used the template path (no key), which passed the number check.
 
 ## What is left
 
